@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="R-WGF: One-Step Generation via Riemannian Wasserstein Gradient Flows (ICLR 2027) project page">
+  <meta name="keywords" content="R-WGF, Riemannian Wasserstein gradient flows, drifting models, one-step generation, Fisher-Rao, Sinkhorn divergence, discrete generative models, language models, torus, SO(3), SE(3)">
+  <meta property="og:title" content="One-Step Generation via Riemannian Wasserstein Gradient Flows">
+  <meta property="og:description" content="R-WGF brings one-step generation to curved and constrained spaces: spheres, simplices, tori, rotations and rigid poses.">
+  <meta property="og:url" content="https://david-cripto.github.io/rwgf-project-page/">
+  <meta property="og:image" content="https://david-cripto.github.io/rwgf-project-page/assets/rwgf-social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Generator outputs on three simplices at the start, middle and end of training, above the loss curve.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One-Step Generation via Riemannian Wasserstein Gradient Flows">
+  <meta name="twitter:description" content="One-step generators on spheres, simplices, tori, rotations and rigid poses via Riemannian Wasserstein gradient flows.">
+  <meta name="twitter:image" content="https://david-cripto.github.io/rwgf-project-page/assets/rwgf-social-card.png">
+  <meta name="twitter:image:alt" content="Generator outputs on three simplices at the start, middle and end of training, above the loss curve.">
+  <title>One-Step Generation via Riemannian Wasserstein Gradient Flows</title>
+  <link rel="canonical" href="https://david-cripto.github.io/rwgf-project-page/">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/lisearch-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/lisearch-favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/lisearch-favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/lisearch-favicon-180.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="venue">ICLR 2027</p>
+        <h1>One-Step Generation via Riemannian Wasserstein Gradient Flows</h1>
+        <div class="authors" aria-label="Authors">
+          <span><a href="https://david-cripto.github.io/Bio-page/" target="_blank" rel="noreferrer">David Li</a><sup>1,&dagger;</sup></span>
+          <span><a href="https://david3684.github.io/" target="_blank" rel="noreferrer">Chanhyuk Lee</a><sup>2</sup></span>
+          <span><a href="https://sites.google.com/view/jaehoon-yoo/%ED%99%88" target="_blank" rel="noreferrer">Jaehoon Yoo</a><sup>2</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=UaRTbNoAAAAJ&hl=en&oi=ao" target="_blank" rel="noreferrer">Nikita Gushchin</a><sup>3,5</sup></span>
+          <span><a href="https://flooreijkelboom.github.io/" target="_blank" rel="noreferrer">Floor Eijkelboom</a><sup>4</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=_XE1LvQAAAAJ&hl=en&oi=ao" target="_blank" rel="noreferrer">Eric Moulines</a><sup>1,6</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=BqDhGJQAAAAJ&hl=en&oi=ao" target="_blank" rel="noreferrer">Maxim Panov</a><sup>1</sup></span>
+          <span><a href="https://akorotin.netlify.app/" target="_blank" rel="noreferrer">Alexander Korotin</a><sup>3,5</sup></span>
+          <span><a href="https://maga33.github.io/" target="_blank" rel="noreferrer">Seunghoon Hong</a><sup>2</sup></span>
+          <span><a href="https://jw9730.github.io/" target="_blank" rel="noreferrer">Jinwoo Kim</a><sup>2</sup></span>
+        </div>
+        <div class="affiliations">
+          <span><sup>1</sup>Mohamed bin Zayed University of AI</span>
+          <span><sup>2</sup>KAIST</span>
+          <span><sup>3</sup>Applied AI Institute</span>
+          <span><sup>4</sup>University of Amsterdam</span>
+          <span><sup>5</sup>AXXX</span>
+          <span><sup>6</sup>EPITA</span>
+          <span><sup>&dagger;</sup>Work done during an internship at KAIST</span>
+        </div>
+        <nav class="paper-links" aria-label="Paper links">
+          <a class="shield-link" href="https://arxiv.org/abs/2610.04454" target="_blank" rel="noreferrer">
+            <img src="https://img.shields.io/badge/arXiv-2610.04454-b31b1b.svg" alt="arXiv 2610.04454">
+          </a>
+          <a class="shield-link" href="https://openreview.net/forum?id=OsIiYKQl5s" target="_blank" rel="noreferrer">
+            <img src="https://img.shields.io/badge/OpenReview-ICLR%202027-8c1b13.svg" alt="OpenReview, ICLR 2027">
+          </a>
+          <!-- Add more badges here once the links exist, e.g.:
+          <a class="shield-link" href="https://github.com/USER/REPO" target="_blank" rel="noreferrer">
+            <img src="https://img.shields.io/badge/GitHub-Code-181717?logo=github&logoColor=white" alt="GitHub Code">
+          </a>
+          <a class="shield-link" href="https://david-cripto.github.io/Bio-page/blog/..." target="_blank" rel="noreferrer">
+            <img src="https://img.shields.io/badge/Blog-Post-2b5d9b.svg?logo=readme&logoColor=white" alt="Blog Post">
+          </a>
+          -->
+        </nav>
+        <p class="tagline">
+          R-WGF trains <strong>one-step generators</strong> on spheres, simplices, tori, rotations and rigid poses.
+          Samples flow along the manifold during training; sampling is <strong>a single forward pass</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Live teaser: flow.js. To drop it, delete the element with id="flow" and the flow.js script tag. -->
+    <section class="teaser" aria-label="Live illustration of the R-WGF update">
+      <div class="container wide">
+        <div class="flow" id="flow">
+          <div class="flow-controls">
+            <div class="control-group" role="group" aria-label="Objective">
+              <span class="control-label">Objective</span>
+              <div class="segmented">
+                <button type="button" data-objective="sinkhorn" aria-pressed="true">Sinkhorn</button>
+                <button type="button" data-objective="mmd" aria-pressed="false">MMD</button>
+                <button type="button" data-objective="kl" aria-pressed="false">KL</button>
+              </div>
+            </div>
+            <div class="control-group" role="group" aria-label="Update rule">
+              <span class="control-label">Update</span>
+              <div class="segmented">
+                <button type="button" data-geometry="riemannian" aria-pressed="true">Riemannian</button>
+                <button type="button" data-geometry="euclidean" aria-pressed="false">Euclidean</button>
+              </div>
+            </div>
+            <div class="control-group control-actions">
+              <button class="demo-button" type="button" data-action="toggle">Pause</button>
+              <button class="demo-button" type="button" data-action="restart">Restart</button>
+            </div>
+          </div>
+
+          <div class="flow-scenes">
+            <figure class="scene" data-scene="sphere">
+              <figcaption class="scene-head">
+                <span class="scene-name">Sphere <span class="tex" data-tex="\mathbb S^2">S&sup2;</span></span>
+                <ul class="scene-legend">
+                  <li><span class="swatch" style="background: #8a62a6"></span>generated</li>
+                  <li><span class="swatch swatch-small" style="background: #3f454e"></span>data</li>
+                </ul>
+              </figcaption>
+              <div class="flow-stage sphere-stage">
+                <canvas tabindex="0" role="img" aria-label="Animated globe. Purple samples start as noise and move along the sphere onto the gray data points: a wavy band around the globe and two caps. Arrow keys rotate the globe."></canvas>
+                <span class="stage-hint" aria-hidden="true">drag to rotate</span>
+              </div>
+              <div class="scene-foot">
+                <p class="scene-status" data-out="status">140 / 140 on the sphere</p>
+                <p class="scene-formula"><span data-formula="drift">V = P&#8339; &nabla;&#8339;(f_qq &minus; f_qp)</span><span data-formula="step">x&#771; = Exp&#8339;(&eta;V&#770;)</span></p>
+              </div>
+            </figure>
+
+            <figure class="scene" data-scene="simplex">
+              <figcaption class="scene-head">
+                <span class="scene-name">Product of simplices <span class="tex" data-tex="(\Delta^2)^3">(&Delta;&sup2;)&sup3;</span></span>
+                <span class="scene-hint">one triangle per word</span>
+              </figcaption>
+              <div class="flow-stage simplex-stage">
+                <canvas role="img" aria-label="Three triangles, one per word position. Every sample is one point in each triangle. The points move to the vertices that spell the three data sentences: Cats are cute, Penguins wear pajamas, I am alive."></canvas>
+              </div>
+              <div class="scene-foot">
+                <ul class="tally" aria-label="Sentences the samples decode to">
+                  <li><span class="tally-name">Cats are cute</span><span class="tally-track"><span class="tally-bar" data-share="0" style="background: #257de0"></span><b data-count="0">0</b></span></li>
+                  <li><span class="tally-name">Penguins wear pajamas</span><span class="tally-track"><span class="tally-bar" data-share="1" style="background: #e8590c"></span><b data-count="1">0</b></span></li>
+                  <li><span class="tally-name">I am alive</span><span class="tally-track"><span class="tally-bar" data-share="2" style="background: #0a9d7c"></span><b data-count="2">0</b></span></li>
+                  <li><span class="tally-name">other</span><span class="tally-track"><span class="tally-bar" data-share="3" style="background: #a4aab3"></span><b data-count="3">90</b></span></li>
+                </ul>
+                <div class="scene-line">
+                  <p class="scene-status" data-out="status">90 / 90 inside the simplex</p>
+                  <p class="scene-example" data-out="example"></p>
+                </div>
+                <p class="scene-formula"><span data-formula="drift">V = G&#8339; &nabla;&#8339;(f_qq &minus; f_qp)</span><span data-formula="step">x&#771;&#7522; &prop; x&#7522; exp(&eta;V&#770;&#7522; / x&#7522;)</span></p>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <noscript>
+          <div class="teaser-frame">
+            <img src="assets/rwgf-teaser.png" width="2061" height="614" alt="Three snapshots of generator outputs on a product of three simplices, one per word position, at the start, middle and end of training. Tracked samples move from the centers of the triangles to the vertices that spell Cats are cute, Penguins wear pajamas, and I am alive.">
+          </div>
+        </noscript>
+
+        <p class="flow-note">
+          Samples follow the drift of the chosen objective toward the data. With the Euclidean update they leave the manifold.
+          <span class="flow-disclaimer">A toy simulation of the update rule, not an experiment from the paper.</span>
+        </p>
+
+        <details class="abstract">
+          <summary>Abstract</summary>
+          <div class="abstract-body">
+            <p>
+              Recently, Drifting Models and Wasserstein Gradient Flows have attracted substantial attention because they move iterative distributional refinement to training and amortize it into a generator, enabling fast inference. However, existing formulations have been developed largely for continuous Euclidean domains, such as image spaces, where particles admit unconstrained additive updates. On constrained spaces, these updates can leave the valid domain or ignore its geometry, making them unsuitable targets for training.
+            </p>
+            <p>
+              Recent work has adapted updates to these spaces, but has focused on particular fields or offered limited empirical comparison. We derive and compare several geometry-aware fields within a common training framework for one-step generators. We test the method on data with different structures and obtain competitive one-step results in each setting. The best-performing field varies by task, showing why the choice of objective matters in practice.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Animated diagram: method.js. -->
+    <section class="section light" id="method">
+      <div class="container">
+        <h2 class="centered">One Training Step</h2>
+        <div class="stepper" id="step-diagram">
+          <div class="step-stage">
+            <canvas role="img" aria-label="Diagram of one training step on a curved manifold, repeated four times. The generator maps noise to samples on the curve. A drift arrow in the tangent space points from a sample toward the data. The straight step along the arrow ends above the curve, off the manifold; the retraction brings it back onto the curve at the target. The samples then move to their targets, and after four steps they cover the data."></canvas>
+            <div class="step-labels" aria-hidden="true">
+              <span data-label="noise" class="tex" data-tex="z\sim p_0">z ~ p&#8320;</span>
+              <span data-label="map" class="tex" data-tex="f_\theta">f&#952;</span>
+              <span data-label="x" class="tex" data-tex="x">x</span>
+              <span data-label="drift" class="tex" data-tex="\eta\widehat V(x)">&eta;V&#770;(x)</span>
+              <span data-label="euclid" class="off-label"><span class="tex" data-tex="x+\eta\widehat V">x + &eta;V&#770;</span><span class="off-note"> leaves <span class="tex" data-tex="\mathcal M">M</span></span></span>
+              <span data-label="target" class="tex" data-tex="\tilde x">x&#771;</span>
+              <span data-label="model" class="soft-label">samples <span class="tex" data-tex="q_\theta">q&#952;</span></span>
+              <span data-label="data" class="soft-label">data <span class="tex" data-tex="p">p</span></span>
+              <span data-label="manifold" class="tex" data-tex="\mathcal M">M</span>
+            </div>
+            <button class="stage-button" type="button" data-action="toggle" aria-label="Pause the animation">Pause</button>
+          </div>
+          <ol class="step-chips">
+            <li>
+              <button type="button" data-stage="0">
+                <span class="chip-title"><span class="chip-index">1</span>Sample</span>
+                <span class="chip-math tex" data-tex="x=f_\theta(z),\;\; z\sim p_0">x = f&#952;(z), z ~ p&#8320;</span>
+                <span class="chip-text">The generator maps noise onto the manifold.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-stage="1">
+                <span class="chip-title"><span class="chip-index">2</span>Drift</span>
+                <span class="chip-math tex" data-tex="V=-\operatorname{grad}_{\mathsf g}\,\psi_{p,q_\theta}">V = &minus;grad &psi;</span>
+                <span class="chip-text">Objective and metric give a tangent direction.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-stage="2">
+                <span class="chip-title"><span class="chip-index">3</span>Retract</span>
+                <span class="chip-math tex" data-tex="\tilde x=\operatorname{sg}\!\big[\mathcal R_x(\eta\widehat V)\big]">x&#771; = sg[R&#8339;(&eta;V&#770;)]</span>
+                <span class="chip-text">The step follows the manifold instead of leaving it.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-stage="3">
+                <span class="chip-title"><span class="chip-index">4</span>Regress</span>
+                <span class="chip-math tex" data-tex="\mathcal L(\theta)=\mathbb E_z\,d_{\mathcal M}^2(x,\tilde x)">L(&theta;) = E d&sup2;(x, x&#771;)</span>
+                <span class="chip-text">The generator learns to output the moved sample.</span>
+              </button>
+            </li>
+          </ol>
+          <p class="step-outcome">
+            After training, sampling is one forward pass:
+            <span class="tex" data-tex="x=f_\theta(z)">x = f&#952;(z)</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result charts: charts.js builds them from the tables below, which hold the numbers. -->
+    <section class="section" id="results">
+      <div class="container">
+        <div class="results-head">
+          <h2>One Step, Five Manifolds</h2>
+          <div class="segmented view-toggle" role="group" aria-label="Show results as" hidden>
+            <button type="button" data-view="charts" aria-pressed="true">Charts</button>
+            <button type="button" data-view="tables" aria-pressed="false">Tables</button>
+          </div>
+        </div>
+        <ul class="chart-legend chart-only" aria-label="Legend">
+          <li><span class="key key-ours"></span>R-WGF (ours), one step</li>
+          <li><span class="key key-base"></span>baselines</li>
+          <li><b>bold</b>&nbsp;= best</li>
+        </ul>
+
+        <article class="result-block">
+          <header class="result-head">
+            <h3>Sphere</h3>
+            <p>Earth benchmark &middot; held-out MMD &darr; &middot; <span class="chart-only">dot = mean, line = &plusmn; std</span><span class="table-only">mean &plusmn; std</span></p>
+          </header>
+          <div class="chart multiples" data-chart="multiples" data-source="table-earth" data-measure="held-out MMD" data-dir="down"></div>
+          <div class="table-view">
+            <div class="table-scroll">
+              <table class="results pinned" id="table-earth" aria-label="Held-out MMD on the Earth benchmark, lower is better">
+                <thead>
+                  <tr><th scope="col">Dataset</th><th scope="col" data-short="MMD">R-WGF-MMD <span class="ours">ours</span></th><th scope="col" data-short="KL">R-WGF-KL <span class="ours">ours</span></th><th scope="col" data-short="Sinkhorn">R-WGF-Sinkhorn <span class="ours">ours</span></th><th scope="col">KGDM</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Earthquake</th><td class="r1">0.032 <span class="pm">&plusmn; 0.0068</span></td><td>0.050 <span class="pm">&plusmn; 0.0015</span></td><td class="r2">0.041 <span class="pm">&plusmn; 0.0048</span></td><td class="r3">0.044 <span class="pm">&plusmn; 0.0033</span></td></tr>
+                  <tr><th scope="row">Volcano</th><td class="r3">0.13 <span class="pm">&plusmn; 0.011</span></td><td class="r1">0.099 <span class="pm">&plusmn; 0.024</span></td><td class="r2">0.12 <span class="pm">&plusmn; 0.047</span></td><td>0.14 <span class="pm">&plusmn; 0.035</span></td></tr>
+                  <tr><th scope="row">Fire</th><td>0.036 <span class="pm">&plusmn; 0.012</span></td><td class="r1">0.022 <span class="pm">&plusmn; 0.0067</span></td><td class="r2">0.031 <span class="pm">&plusmn; 0.0034</span></td><td class="r3">0.034 <span class="pm">&plusmn; 0.014</span></td></tr>
+                  <tr><th scope="row">Flood</th><td class="r3">0.060 <span class="pm">&plusmn; 0.014</span></td><td>0.074 <span class="pm">&plusmn; 0.013</span></td><td class="r1">0.046 <span class="pm">&plusmn; 0.011</span></td><td class="r2">0.054 <span class="pm">&plusmn; 0.0085</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="result-block">
+          <header class="result-head">
+            <h3>Discrete images</h3>
+            <p>Product of simplices &middot; FID &darr;, IS &uarr;</p>
+          </header>
+          <div class="chart-pair">
+            <div class="chart-slot">
+              <div class="chart bars" data-chart="bars" data-source="table-mnist" data-title="Binary-MNIST"></div>
+              <div class="table-view">
+                <div class="table-scroll">
+                  <table class="results" id="table-mnist">
+                    <caption>Binary-MNIST</caption>
+                    <thead>
+                      <tr><th scope="col">Method</th><th scope="col" data-group>NFE</th><th scope="col" data-measure="FID" data-dir="down">FID &darr;</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">PairFlow</th><td>4</td><td>8.50</td></tr>
+                      <tr><th scope="row">PairFlow + ReDi</th><td>4</td><td>8.54</td></tr>
+                      <tr><th scope="row">CFM</th><td>4</td><td class="r3">7.8</td></tr>
+                      <tr class="rule"><th scope="row">Euclidean Drifting</th><td>1</td><td>29.0 <span class="pm">&plusmn; 1.2</span></td></tr>
+                      <tr><th scope="row">CatDrift</th><td>1</td><td>8.0 <span class="pm">&plusmn; 0.1</span></td></tr>
+                      <tr><th scope="row">R-WGF-MMD <span class="ours">ours</span></th><td>1</td><td>11.2 <span class="pm">&plusmn; 0.4</span></td></tr>
+                      <tr><th scope="row">R-WGF-KL <span class="ours">ours</span></th><td>1</td><td class="r1">6.5 <span class="pm">&plusmn; 0.3</span></td></tr>
+                      <tr><th scope="row">R-WGF-Sinkhorn <span class="ours">ours</span></th><td>1</td><td class="r2">7.0 <span class="pm">&plusmn; 0.2</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="chart-slot">
+              <div class="chart bars" data-chart="bars" data-source="table-cifar" data-title="Discretized CIFAR-10"></div>
+              <div class="table-view">
+                <div class="table-scroll">
+                  <table class="results" id="table-cifar">
+                    <caption>Discretized CIFAR-10</caption>
+                    <thead>
+                      <tr><th scope="col">Method</th><th scope="col" data-group>NFE</th><th scope="col" data-measure="FID" data-dir="down">FID &darr;</th><th scope="col" data-measure="IS" data-dir="up">IS &uarr;</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">PairFlow</th><td>4</td><td>192.62</td><td>2.70</td></tr>
+                      <tr><th scope="row">PairFlow + ReDi</th><td>4</td><td>184.45</td><td class="r3">2.91</td></tr>
+                      <tr><th scope="row">PairFlow + DCD</th><td>4</td><td class="r3">139.46</td><td class="r2">3.23</td></tr>
+                      <tr class="rule"><th scope="row">Euclidean Drifting</th><td>1</td><td>210 <span class="pm">&plusmn; 10.4</span></td><td>&ndash;</td></tr>
+                      <tr><th scope="row">CatDrift</th><td>1</td><td class="r2">58 <span class="pm">&plusmn; 2.9</span></td><td>&ndash;</td></tr>
+                      <tr><th scope="row">PairFlow + ReDi</th><td>1</td><td>275.09</td><td>1.80</td></tr>
+                      <tr><th scope="row">PairFlow + DCD</th><td>1</td><td>223.86</td><td>2.21</td></tr>
+                      <tr><th scope="row">R-WGF-Sinkhorn <span class="ours">ours</span></th><td>1</td><td class="r1">46.9 <span class="pm">&plusmn; 0.5</span></td><td class="r1">6.7 <span class="pm">&plusmn; 0.1</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="chart-note">
+            On CIFAR-10 only R-WGF-Sinkhorn was trained in full: in short pilot runs it had a lower FID than R-WGF-KL and R-WGF-MMD.
+          </p>
+          <div class="sample-grid">
+            <figure>
+              <a href="assets/rwgf-mnist-sinkhorn.png" data-zoom>
+                <img src="assets/rwgf-mnist-sinkhorn.png" width="968" height="968" loading="lazy" alt="Eight by eight grid of generated binary handwritten digits from R-WGF-Sinkhorn.">
+              </a>
+              <figcaption>Binary-MNIST &middot; R-WGF-Sinkhorn</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/rwgf-mnist-mmd.png" data-zoom>
+                <img src="assets/rwgf-mnist-mmd.png" width="968" height="968" loading="lazy" alt="Eight by eight grid of generated binary handwritten digits from R-WGF-MMD.">
+              </a>
+              <figcaption>Binary-MNIST &middot; R-WGF-MMD</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/rwgf-mnist-kl.png" data-zoom>
+                <img src="assets/rwgf-mnist-kl.png" width="968" height="968" loading="lazy" alt="Eight by eight grid of generated binary handwritten digits from R-WGF-KL.">
+              </a>
+              <figcaption>Binary-MNIST &middot; R-WGF-KL</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/rwgf-cifar-sinkhorn.png" data-zoom>
+                <img src="assets/rwgf-cifar-sinkhorn.png" width="1096" height="1096" loading="lazy" alt="Eight by eight grid of generated 32 by 32 color images from R-WGF-Sinkhorn trained on discretized CIFAR-10.">
+              </a>
+              <figcaption>CIFAR-10 &middot; R-WGF-Sinkhorn</figcaption>
+            </figure>
+          </div>
+          <p class="chart-note centered-note">Uncurated one-step samples.<span class="js-only"> Click a grid to enlarge it.</span></p>
+        </article>
+
+        <article class="result-block">
+          <header class="result-head">
+            <h3>Language</h3>
+            <p>LM1B &middot; one-step generation &middot; GenPPL &darr;, entropy &uarr;</p>
+          </header>
+          <div class="chart-pair language-pair">
+            <div class="chart-slot">
+              <div class="chart bars" data-chart="bars" data-source="table-lm1b" data-title="LM1B"></div>
+              <div class="table-view">
+                <div class="table-scroll">
+                  <table class="results" id="table-lm1b">
+                    <caption>One-step generation on LM1B</caption>
+                    <thead>
+                      <tr><th scope="col">Method</th><th scope="col" data-measure="GenPPL" data-dir="down">GenPPL &darr;</th><th scope="col" data-measure="Entropy" data-dir="up">Entropy &uarr;</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">CFM</th><td>274.87</td><td>3.10</td></tr>
+                      <tr><th scope="row">DFM (PSD)</th><td class="r1">94.08</td><td class="r3">4.06</td></tr>
+                      <tr><th scope="row">FMLM</th><td class="r3">119.34</td><td class="r2">4.16</td></tr>
+                      <tr><th scope="row">R-WGF-Sinkhorn <span class="ours">ours</span></th><td class="r2">112.97</td><td class="r1">4.20</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <figure class="sample-box">
+              <figcaption>R-WGF-Sinkhorn &middot; one step</figcaption>
+              <blockquote>&ldquo;&hellip; they have encouraged employers to provide extra funding for hispanics across the country.&rdquo;</blockquote>
+              <blockquote>&ldquo;footage will be posted at the side of the main building in new york.&rdquo;</blockquote>
+            </figure>
+          </div>
+          <p class="chart-note">
+            Fine-tuned from the released FLM checkpoint. Better than FMLM on both metrics; DFM (PSD) has a lower GenPPL, but its lower entropy points to less diverse text.
+          </p>
+        </article>
+
+        <article class="result-block">
+          <header class="result-head">
+            <h3>Tori, rotations, rigid poses</h3>
+            <p>Torsion angles, rotations, grasps &middot; <span class="chart-only">dot = mean, line = &plusmn; SD</span><span class="table-only">mean &plusmn; SD</span></p>
+          </header>
+          <div class="chart multiples three" data-chart="multiples" data-orient="columns" data-source="table-manifolds"></div>
+          <div class="table-view">
+            <div class="table-scroll">
+              <table class="results pinned" id="table-manifolds" aria-label="One-step results on tori, rotations and rigid poses">
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col" data-measure="MMD" data-dir="down" data-space="T&sup2;">Proline <span class="th-sub">T&sup2; &middot; MMD &darr;</span></th>
+                    <th scope="col" data-measure="MMD" data-dir="down" data-space="T&#8311;">RNA <span class="th-sub">T&#8311; &middot; MMD &darr;</span></th>
+                    <th scope="col" data-measure="MMD" data-dir="down" data-space="SO(3)">Fisher <span class="th-sub">SO(3) &middot; MMD &darr;</span></th>
+                    <th scope="col" data-measure="MMD" data-dir="down" data-space="SO(3)">Swiss Roll <span class="th-sub">SO(3) &middot; MMD &darr;</span></th>
+                    <th scope="col" data-measure="MMD&sup2; &times;10&#8308;" data-dir="down" data-space="SE(3)&#8308;">Synthetic poses <span class="th-sub">SE(3)&#8308; &middot; MMD&sup2; &times;10&#8308; &darr;</span></th>
+                    <th scope="col" data-measure="grasp success %" data-dir="up" data-space="SE(3)">ACRONYM <span class="th-sub">SE(3) &middot; grasp success % &uarr;</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">RFM</th><td>0.52</td><td>0.68</td><td>0.15</td><td>0.35</td><td>&ndash;</td><td>3.2</td></tr>
+                  <tr><th scope="row">G-LSD</th><td>0.04</td><td>0.08</td><td>0.07</td><td>0.03</td><td>&ndash;</td><td>60</td></tr>
+                  <tr><th scope="row">RMF</th><td>0.09</td><td>0.20</td><td>0.08</td><td>0.08</td><td class="r2">4.3 <span class="pm">&plusmn; 0.11</span></td><td>70.30 <span class="pm">&plusmn; 5.25</span></td></tr>
+                  <tr><th scope="row">RMF-MT</th><td>0.04</td><td>0.07</td><td class="r2">0.04</td><td>0.06</td><td>&ndash;</td><td>60</td></tr>
+                  <tr class="rule"><th scope="row" data-short="MMD">R-WGF-MMD <span class="ours">ours</span></th><td class="r3">0.04 <span class="pm">&plusmn; 0.01</span></td><td class="r2">0.02 <span class="pm">&plusmn; 0.01</span></td><td class="r3">0.07 <span class="pm">&plusmn; 0.01</span></td><td class="r1">0.01 <span class="pm">&plusmn; 0.01</span></td><td class="r3">5.2 <span class="pm">&plusmn; 0.095</span></td><td class="r3">81.60 <span class="pm">&plusmn; 3.70</span></td></tr>
+                  <tr><th scope="row" data-short="Sinkhorn">R-WGF-Sinkhorn <span class="ours">ours</span></th><td class="r1">0.03 <span class="pm">&plusmn; 0.01</span></td><td class="r1">0.02 <span class="pm">&plusmn; 0.01</span></td><td class="r1">0.03 <span class="pm">&plusmn; 0.01</span></td><td class="r3">0.01 <span class="pm">&plusmn; 0.01</span></td><td class="r1">3.7 <span class="pm">&plusmn; 0.18</span></td><td class="r1">84.10 <span class="pm">&plusmn; 2.63</span></td></tr>
+                  <tr><th scope="row" data-short="KL">R-WGF-KL <span class="ours">ours</span></th><td class="r2">0.04 <span class="pm">&plusmn; 0.01</span></td><td class="r3">0.02 <span class="pm">&plusmn; 0.01</span></td><td>0.07 <span class="pm">&plusmn; 0.01</span></td><td class="r2">0.01 <span class="pm">&plusmn; 0.01</span></td><td>6.0 <span class="pm">&plusmn; 0.21</span></td><td class="r2">82.30 <span class="pm">&plusmn; 1.99</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="chart-note">
+            Baselines are published one-step numbers from Zhong et al. (2026), except RMF on synthetic poses and ACRONYM, which we trained ourselves, so the comparison is not fully matched. Our runs use five seeds; bold marks the best unrounded mean.
+          </p>
+
+          <!-- Sample browser: script.js. The picture named in data-sprite holds 4 x 5 drawings: one column per dataset, one row per data-row. -->
+          <figure class="compare" id="manifold-samples" data-sprite="assets/rwgf-manifold-samples.jpg">
+            <div class="compare-live">
+              <div class="compare-controls">
+                <div class="control-group" role="group" aria-label="Samples from">
+                  <span class="control-label">Samples</span>
+                  <div class="segmented">
+                    <button type="button" data-method="rmf" data-row="1" aria-label="RMF (adapted)" aria-pressed="false">RMF<span class="wide-only"> (adapted)</span></button>
+                    <button type="button" data-method="mmd" data-row="2" data-ours aria-label="R-WGF-MMD" aria-pressed="false"><span class="wide-only">R-WGF-</span>MMD</button>
+                    <button type="button" data-method="sinkhorn" data-row="3" data-ours aria-label="R-WGF-Sinkhorn" aria-pressed="true"><span class="wide-only">R-WGF-</span>Sinkhorn</button>
+                    <button type="button" data-method="kl" data-row="4" data-ours aria-label="R-WGF-KL" aria-pressed="false"><span class="wide-only">R-WGF-</span>KL</button>
+                  </div>
+                </div>
+                <div class="control-group control-actions">
+                  <button class="demo-button" type="button" data-action="toggle">Pause</button>
+                  <a class="demo-button" href="assets/rwgf-manifold-samples-full.jpg" data-zoom data-backdrop="#ffffff" data-alt="Grid of sample plots. Columns: Proline and RNA torsion angles drawn on tori, Fisher and Swiss Roll rotations drawn on spheres. Rows: held-out data, adapted RMF, R-WGF-MMD, R-WGF-Sinkhorn and R-WGF-KL. R-WGF-Sinkhorn shows the clusters of the Fisher data and the spiral of the Swiss Roll most clearly." data-caption="Held-out data and one-step samples from adapted RMF and the three R-WGF fields.">All methods</a>
+                </div>
+              </div>
+              <div class="compare-grid">
+                <span class="compare-corner" aria-hidden="true"></span>
+                <span class="compare-label">Held-out data</span>
+                <span class="compare-label is-model"><span data-out="method">R-WGF-Sinkhorn</span> <span class="ours" data-out="ours">ours</span></span>
+
+                <span class="compare-name">Proline <span class="compare-space">T&sup2;</span></span>
+                <span class="tile tile-image" role="img" aria-label="Proline: held-out data" style="--c: 0; --r: 0"></span>
+                <span class="tile is-model" role="img" data-name="Proline" aria-label="Proline: one-step samples from R-WGF-Sinkhorn" style="--c: 0"></span>
+
+                <span class="compare-name">RNA <span class="compare-space">T&#8311;</span></span>
+                <span class="tile tile-image" role="img" aria-label="RNA: held-out data" style="--c: 1; --r: 0"></span>
+                <span class="tile is-model" role="img" data-name="RNA" aria-label="RNA: one-step samples from R-WGF-Sinkhorn" style="--c: 1"></span>
+
+                <span class="compare-name">Fisher <span class="compare-space">SO(3)</span></span>
+                <span class="tile tile-image" role="img" aria-label="Fisher: held-out data" style="--c: 2; --r: 0"></span>
+                <span class="tile is-model" role="img" data-name="Fisher" aria-label="Fisher: one-step samples from R-WGF-Sinkhorn" style="--c: 2"></span>
+
+                <span class="compare-name">Swiss Roll <span class="compare-space">SO(3)</span></span>
+                <span class="tile tile-image" role="img" aria-label="Swiss Roll: held-out data" style="--c: 3; --r: 0"></span>
+                <span class="tile is-model" role="img" data-name="Swiss Roll" aria-label="Swiss Roll: one-step samples from R-WGF-Sinkhorn" style="--c: 3"></span>
+              </div>
+            </div>
+            <noscript>
+              <img class="compare-static" src="assets/rwgf-manifold-samples-full.jpg" width="1584" height="1712" loading="lazy" alt="Grid of sample plots. Columns: Proline and RNA torsion angles drawn on tori, Fisher and Swiss Roll rotations drawn on spheres. Rows: held-out data, adapted RMF, R-WGF-MMD, R-WGF-Sinkhorn and R-WGF-KL. R-WGF-Sinkhorn shows the clusters of the Fisher data and the spiral of the Swiss Roll most clearly.">
+            </noscript>
+            <figcaption>
+              Seed 0, final checkpoint, no seed selection. RMF (adapted) is RMF trained by us under the same protocol.
+              Color: second plotted angle on tori, local roll on the sphere.
+              On Swiss Roll, a small MMD at one kernel bandwidth does not mean that the spiral is recovered.
+            </figcaption>
+          </figure>
+        </article>
+
+        <figure class="winners">
+          <figcaption>
+            <strong>The best field depends on the task.</strong>
+            <span>No single objective wins everywhere, so the choice matters in practice.</span>
+          </figcaption>
+          <div class="winner-body">
+            <div class="winner-tables">
+              <table class="winner-table" aria-label="Best R-WGF objective on the sphere and on products of simplices">
+                <thead>
+                  <tr><td></td><th scope="col">MMD</th><th scope="col">KL</th><th scope="col">Sinkhorn</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="winner-group"><th colspan="4" scope="rowgroup">Sphere</th></tr>
+                  <tr><th scope="row">Earthquake</th><td><span class="win" role="img" aria-label="best"></span></td><td></td><td></td></tr>
+                  <tr><th scope="row">Volcano</th><td></td><td><span class="win" role="img" aria-label="best"></span></td><td></td></tr>
+                  <tr><th scope="row">Fire</th><td></td><td><span class="win" role="img" aria-label="best"></span></td><td></td></tr>
+                  <tr><th scope="row">Flood</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
+                </tbody>
+                <tbody>
+                  <tr class="winner-group"><th colspan="4" scope="rowgroup">Simplices</th></tr>
+                  <tr><th scope="row">Binary-MNIST</th><td></td><td><span class="win" role="img" aria-label="best"></span></td><td></td></tr>
+                  <tr><th scope="row">CIFAR-10</th><td></td><td></td><td><span class="win pilot" role="img" aria-label="chosen in pilot runs"></span></td></tr>
+                  <tr><th scope="row">LM1B</th><td></td><td></td><td><span class="win pilot" role="img" aria-label="chosen in pilot runs"></span></td></tr>
+                </tbody>
+              </table>
+              <table class="winner-table" aria-label="Best R-WGF objective on tori, rotations and rigid poses">
+                <thead>
+                  <tr><td></td><th scope="col">MMD</th><th scope="col">KL</th><th scope="col">Sinkhorn</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="winner-group"><th colspan="4" scope="rowgroup">Tori</th></tr>
+                  <tr><th scope="row">Proline</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
+                  <tr><th scope="row">RNA</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
+                </tbody>
+                <tbody>
+                  <tr class="winner-group"><th colspan="4" scope="rowgroup">Rotations</th></tr>
+                  <tr><th scope="row">Fisher</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
+                  <tr><th scope="row">Swiss Roll</th><td><span class="win" role="img" aria-label="best"></span></td><td></td><td></td></tr>
+                </tbody>
+                <tbody>
+                  <tr class="winner-group"><th colspan="4" scope="rowgroup">Rigid poses</th></tr>
+                  <tr><th scope="row">Synthetic poses</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
+                  <tr><th scope="row">ACRONYM</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="winner-key" aria-hidden="true">
+              <li><span class="win"></span>best mean of the three R-WGF fields</li>
+              <li><span class="win pilot"></span>chosen in pilot runs</li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section light" id="BibTeX">
+      <div class="container narrow">
+        <div class="bib-header">
+          <h2>BibTeX</h2>
+          <button class="copy-button" type="button" data-copy-target="bibtex-code">Copy</button>
+        </div>
+        <pre><code id="bibtex-code">@inproceedings{li2027onestep,
+  title={One-Step Generation via Riemannian Wasserstein Gradient Flows},
+  author={Li, David and Lee, Chanhyuk and Yoo, Jaehoon and Gushchin, Nikita and
+          Eijkelboom, Floor and Moulines, Eric and Panov, Maxim and
+          Korotin, Alexander and Hong, Seunghoon and Kim, Jinwoo},
+  booktitle={International Conference on Learning Representations},
+  year={2027},
+  url={https://openreview.net/forum?id=OsIiYKQl5s}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged samples">
+    <form method="dialog">
+      <button class="lightbox-close" type="submit" aria-label="Close">&times;</button>
+    </form>
+    <img alt="">
+    <p class="lightbox-caption"></p>
+  </dialog>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="script.js"></script>
+  <script defer src="flow.js"></script>
+  <script defer src="method.js"></script>
+  <script defer src="charts.js"></script>
+</body>
+</html>
