@@ -74,7 +74,8 @@ take one step, repeat.
 - **Product of simplices.** 90 samples on (Δ²)³, one triangle per word, three
   one-hot "sentences" as data. The Riemannian update uses the Fisher–Rao metric
   map and the exponentiated retraction. The Euclidean one is additive and lets
-  samples leave the simplex.
+  samples leave the simplex (hollow marks). The bars under the triangles count
+  the samples that decode to each sentence.
 
 The teaser cycles through the three objectives until the reader touches a
 control, and pauses when it is off screen. It has no pause or restart button:

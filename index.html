@@ -126,10 +126,6 @@
                   <li><span class="tally-name">I am alive</span><span class="tally-track"><span class="tally-bar" data-share="2" style="background: #0a9d7c"></span><b data-count="2">0</b></span></li>
                   <li><span class="tally-name">other</span><span class="tally-track"><span class="tally-bar" data-share="3" style="background: #a4aab3"></span><b data-count="3">90</b></span></li>
                 </ul>
-                <div class="scene-line">
-                  <p class="scene-status" data-out="status">90 / 90 inside the simplex</p>
-                  <p class="scene-example" data-out="example"></p>
-                </div>
               </div>
             </figure>
           </div>
@@ -220,7 +216,13 @@
           <div class="table-scroll">
             <table class="results pinned" id="table-earth" aria-label="Held-out MMD on the Earth benchmark, lower is better">
               <thead>
-                <tr><th scope="col">Dataset</th><th scope="col">R-WGF-MMD <span class="ours">ours</span></th><th scope="col">R-WGF-KL <span class="ours">ours</span></th><th scope="col">R-WGF-Sinkhorn <span class="ours">ours</span></th><th scope="col">KGDM</th></tr>
+                <tr>
+                  <th scope="col">Dataset</th>
+                  <th scope="col">R-WGF-MMD <span class="ours">ours</span> <span class="th-sub">MMD &darr;</span></th>
+                  <th scope="col">R-WGF-KL <span class="ours">ours</span> <span class="th-sub">MMD &darr;</span></th>
+                  <th scope="col">R-WGF-Sinkhorn <span class="ours">ours</span> <span class="th-sub">MMD &darr;</span></th>
+                  <th scope="col">KGDM <span class="th-sub">MMD &darr;</span></th>
+                </tr>
               </thead>
               <tbody>
                 <tr><th scope="row">Earthquake</th><td class="r1">0.032 <span class="pm">&plusmn; 0.0068</span></td><td>0.050 <span class="pm">&plusmn; 0.0015</span></td><td class="r2">0.041 <span class="pm">&plusmn; 0.0048</span></td><td class="r3">0.044 <span class="pm">&plusmn; 0.0033</span></td></tr>
@@ -322,7 +324,7 @@
               </table>
             </div>
             <figure class="sample-box">
-              <figcaption>R-WGF-Sinkhorn &middot; one step</figcaption>
+              <figcaption>R-WGF-Sinkhorn</figcaption>
               <blockquote>&ldquo;&hellip; they have encouraged employers to provide extra funding for hispanics across the country.&rdquo;</blockquote>
               <blockquote>&ldquo;footage will be posted at the side of the main building in new york.&rdquo;</blockquote>
             </figure>

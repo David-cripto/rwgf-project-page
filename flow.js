@@ -957,7 +957,6 @@
     const expo = new Float64Array(DIM);
     const tangent = new Float64Array(DIM);
     const decoded = new Int8Array(N); // sentence index, or -1
-    const codes = new Int16Array(N);
     const outside = new Uint8Array(N * M); // 1 if this block left the simplex
     const prevXY = new Float32Array(N * M * 2);
 
@@ -1381,12 +1380,7 @@
           outside[n * M + l] = lowest < -1e-9 ? 1 : 0;
         }
         decoded[n] = SENTENCE_BY_CODE[code];
-        codes[n] = code;
       }
-    }
-
-    function codeToText(code) {
-      return WORDS[0][Math.floor(code / 9)] + " " + WORDS[1][Math.floor(code / 3) % 3] + " " + WORDS[2][code % 3];
     }
 
     /* ---------- drawing ---------- */
@@ -1588,25 +1582,18 @@
 
     const countEls = Array.from(el.querySelectorAll("[data-count]"));
     const shareEls = Array.from(el.querySelectorAll("[data-share]"));
-    const statusEl = el.querySelector('[data-out="status"]');
-    const exampleEl = el.querySelector('[data-out="example"]');
-    const histogram = new Int16Array(27);
     const counts = [0, 0, 0, 0];
 
-    scene.readout = function (geometry) {
-      let outsideSamples = 0;
+    // The tally under the triangles: how many samples decode to each sentence.
+    // A sample that has left the simplex is not counted apart: it is drawn as a hollow mark.
+    scene.readout = function () {
       counts[0] = counts[1] = counts[2] = counts[3] = 0;
-      histogram.fill(0);
 
       for (let n = 0; n < N; n++) {
         if (decoded[n] >= 0) {
           counts[decoded[n]] += 1;
         } else {
           counts[3] += 1;
-          histogram[codes[n]] += 1;
-        }
-        if (outside[n * M] || outside[n * M + 1] || outside[n * M + 2]) {
-          outsideSamples += 1;
         }
       }
 
@@ -1618,28 +1605,6 @@
           item.style.setProperty("--share", share);
         }
       });
-
-      if (counts[3] > 0 && (scene.step % 8 === 0 || scene.done)) {
-        let best = 0;
-        for (let c = 1; c < 27; c++) {
-          if (histogram[c] > histogram[best]) {
-            best = c;
-          }
-        }
-        setText(exampleEl, "other, e.g. \u201c" + codeToText(best) + "\u201d");
-      } else if (counts[3] === 0) {
-        setText(exampleEl, "");
-      }
-
-      if (statusEl) {
-        if (geometry === "riemannian") {
-          setText(statusEl, N + " / " + N + " inside the simplex");
-          statusEl.classList.remove("warn");
-        } else {
-          setText(statusEl, outsideSamples + " / " + N + " outside the simplex");
-          statusEl.classList.toggle("warn", outsideSamples > 0);
-        }
-      }
     };
 
     scene.counts = counts;
@@ -1689,7 +1654,7 @@
   function drawAll() {
     scenes.forEach((scene) => {
       scene.draw();
-      scene.readout(state.geometry);
+      scene.readout();
     });
   }
 
