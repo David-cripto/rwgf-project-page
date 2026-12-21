@@ -93,7 +93,7 @@
 
     const COLOR = {
       particle: "#8a62a6",
-      data: "#3f454e",
+      data: "#0a84ff", // the hue of the blue of the other scene, brighter: that blue itself is too close to the purple
       trail: "#8a62a6",
       gratFront: "rgba(84, 76, 112, 0.2)",
       gratBack: "rgba(84, 76, 112, 0.22)",
@@ -139,7 +139,7 @@
     const histOff = new Uint8Array(N * HIST);
     const histLen = new Uint16Array(N);
 
-    const scene = { kind: "sphere", el, step: 0, calm: 0, done: false, offCount: 0, config: CONFIG, samples: X, data: Y };
+    const scene = { kind: "sphere", el, step: 0, calm: 0, done: false, config: CONFIG, samples: X, data: Y };
     const view = { W: 0, H: 0, dpr: 1, cx: 0, cy: 0, R: 0, yaw: 0.5, pitch: 0.36, dragging: false, idle: 0, body: "#f3f1f8" };
 
     function put(target, index, lat, lon) {
@@ -199,7 +199,6 @@
       scene.step = 0;
       scene.calm = 0;
       scene.done = false;
-      scene.offCount = 0;
       record(true);
     };
 
@@ -462,7 +461,6 @@
       let maxMove = 0;
       let sumMove = 0;
       let movers = 0;
-      let offCount = 0;
 
       for (let n = 0; n < N; n++) {
         const o = n * 3;
@@ -502,7 +500,6 @@
           X[o + 2] += scale * v2;
           radius[n] = Math.sqrt(X[o] * X[o] + X[o + 1] * X[o + 1] + X[o + 2] * X[o + 2]);
           off[n] = Math.abs(radius[n] - 1) > OFF_TOL ? 1 : 0;
-          offCount += off[n];
         }
 
         if (!(move <= maxMove)) {
@@ -514,7 +511,6 @@
         }
       }
 
-      scene.offCount = offCount;
       scene.step += 1;
       scene.meanMove = sumMove / N;
       scene.calm = scene.meanMove < CALM_MOVE && movers === 0 ? scene.calm + 1 : 0;
@@ -712,7 +708,7 @@
 
       const dataFront = new Path2D();
       const dataBack = new Path2D();
-      const rData = view.dot * 0.56;
+      const rData = view.dot * 0.7;
       for (let k = 0; k < M; k++) {
         const x = Y[k * 3];
         const y = Y[k * 3 + 1];
@@ -763,10 +759,10 @@
       ctx.strokeStyle = INK_OFF;
       ctx.stroke(strayBack);
       ctx.globalAlpha = 1;
-      ctx.fillStyle = COLOR.data;
-      ctx.fill(dataBack);
       ctx.fillStyle = COLOR.particle;
       ctx.fill(partBack);
+      ctx.fillStyle = COLOR.data;
+      ctx.fill(dataBack);
 
       ctx.globalAlpha = 0.66;
       ctx.beginPath();
@@ -784,15 +780,15 @@
       ctx.globalAlpha = 0.34;
       ctx.strokeStyle = INK_OFF;
       ctx.stroke(strayFront);
-      ctx.globalAlpha = 0.8;
-      ctx.fillStyle = COLOR.data;
-      ctx.fill(dataFront);
       ctx.globalAlpha = 1;
       ctx.fillStyle = COLOR.particle;
       ctx.fill(partFront);
       ctx.lineWidth = 0.8;
       ctx.strokeStyle = "#ffffff";
       ctx.stroke(partFront);
+      // the data go on top: a sample that has reached its data point keeps it visible as a core
+      ctx.fillStyle = COLOR.data;
+      ctx.fill(dataFront);
 
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, TWO_PI);
@@ -824,22 +820,8 @@
       }
     };
 
-    /* ---------- readout ---------- */
-
-    const statusEl = el.querySelector('[data-out="status"]');
-
-    scene.readout = function (geometry) {
-      if (!statusEl) {
-        return;
-      }
-      if (geometry === "riemannian") {
-        setText(statusEl, N + " / " + N + " on the sphere");
-        statusEl.classList.remove("warn");
-      } else {
-        setText(statusEl, scene.offCount + " / " + N + " off the sphere");
-        statusEl.classList.toggle("warn", scene.offCount > 0);
-      }
-    };
+    // No text readout here: a sample that has left the sphere is drawn as a hollow ring.
+    scene.readout = function () {};
 
     /* ---------- drag and keys to rotate ---------- */
 
@@ -1597,9 +1579,6 @@
           ctx.fillStyle = LABEL_INK;
           ctx.fillText(WORDS[l][i], v[i][0], i === 0 ? v[i][1] - 12 : v[i][1] + fs + 9);
         }
-        ctx.font = '400 ' + (fs - 2) + 'px "Noto Sans", Arial, sans-serif';
-        ctx.fillStyle = "#8b9099";
-        ctx.fillText("word " + (l + 1), (v[1][0] + v[2][0]) / 2, v[1][1] + fs + 9);
       }
     };
 
@@ -1669,7 +1648,7 @@
   }
 
   /* ====================================================================
-   * Controller: shared controls, the loop, formulas
+   * Controller: shared controls and the loop
    * ================================================================== */
   const scenes = [
     createSphere(root.querySelector('[data-scene="sphere"]')),
@@ -1697,74 +1676,10 @@
   const objectiveButtons = Array.from(root.querySelectorAll("[data-objective]"));
   const geometryButtons = Array.from(root.querySelectorAll("[data-geometry]"));
 
-  /* ---------- formulas: the cell of Table 1 that is being simulated ---------- */
-
-  const TERMS = {
-    sinkhorn: {
-      tex: "\\nabla_x\\!\\left(f^{\\varepsilon}_{q,q}-f^{\\varepsilon}_{q,p}\\right)",
-      text: "\u2207\u2093(f_qq \u2212 f_qp)",
-    },
-    mmd: {
-      tex: "\\nabla_x\\!\\left(m^{\\kappa}_{p}-m^{\\kappa}_{q}\\right)",
-      text: "\u2207\u2093(m_p \u2212 m_q)",
-    },
-    kl: {
-      tex: "\\nabla_x\\log\\frac{p(x)}{q(x)}",
-      text: "\u2207\u2093 log(p/q)",
-    },
-  };
-
-  const UPDATES = {
-    sphere: {
-      map: "P_x\\,",
-      mapText: "P\u2093 ",
-      step: "\\tilde x=\\operatorname{Exp}_x\\!\\big(\\eta\\widehat V\\big)",
-      stepText: "x\u0303 = Exp\u2093(\u03b7V\u0302)",
-    },
-    simplex: {
-      map: "G_x\\,",
-      mapText: "G\u2093 ",
-      step: "\\tilde x_{\\ell i}\\propto x_{\\ell i}\\,e^{\\eta\\widehat V_{\\ell i}/x_{\\ell i}}",
-      stepText: "x\u0303\u1d62 \u221d x\u1d62 exp(\u03b7V\u0302\u1d62 / x\u1d62)",
-    },
-    euclidean: {
-      map: "",
-      mapText: "",
-      step: "\\tilde x=x+\\eta\\widehat V",
-      stepText: "x\u0303 = x + \u03b7V\u0302",
-    },
-  };
-
-  function math(el, tex, text) {
-    if (!el || el.dataset.tex === tex) {
-      return;
-    }
-    el.dataset.tex = tex;
-    el.textContent = text;
-    if (window.katex) {
-      try {
-        window.katex.render(tex, el, { throwOnError: false });
-      } catch (error) {
-        el.textContent = text;
-      }
-    }
-  }
-
-  function updateFormulas() {
-    const term = TERMS[state.objective];
-    scenes.forEach((scene) => {
-      const update = state.geometry === "riemannian" ? UPDATES[scene.kind] : UPDATES.euclidean;
-      math(scene.el.querySelector('[data-formula="drift"]'), "V=" + update.map + term.tex, "V = " + update.mapText + term.text);
-      math(scene.el.querySelector('[data-formula="step"]'), update.step, update.stepText);
-      scene.el.classList.toggle("is-euclidean", state.geometry === "euclidean");
-    });
-  }
-
   function syncButtons() {
     objectiveButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.objective === state.objective)));
     geometryButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.geometry === state.geometry)));
     setText(toggleButton, state.running ? "Pause" : "Play");
-    updateFormulas();
   }
 
   /* ---------- loop ---------- */
@@ -1955,12 +1870,6 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(drawAll);
   }
-  window.addEventListener("load", () => {
-    scenes.forEach((scene) => {
-      scene.el.querySelectorAll("[data-formula]").forEach((item) => delete item.dataset.tex);
-    });
-    updateFormulas();
-  });
 
   if ("ResizeObserver" in window) {
     const sizes = new Map();

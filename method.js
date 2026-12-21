@@ -464,7 +464,6 @@
         }
       }
     });
-    root.classList.toggle("is-final", s === 4);
   }
 
   /* ---------- playback ---------- */

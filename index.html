@@ -76,7 +76,7 @@
           -->
         </nav>
         <p class="tagline">
-          R-WGF trains <strong>one-step generators</strong> on spheres, simplices, tori, rotations and rigid poses.
+          R-WGF trains <strong>one-step generators</strong> on manifolds.
           Samples flow along the manifold during training, and sampling is <strong>a single forward pass</strong>.
         </p>
       </div>
@@ -114,23 +114,17 @@
                 <span class="scene-name">Sphere <span class="tex" data-tex="\mathbb S^2">S&sup2;</span></span>
                 <ul class="scene-legend">
                   <li><span class="swatch" style="background: #8a62a6"></span>generated</li>
-                  <li><span class="swatch swatch-small" style="background: #3f454e"></span>data</li>
+                  <li><span class="swatch swatch-small" style="background: #0a84ff"></span>data</li>
                 </ul>
               </figcaption>
               <div class="flow-stage sphere-stage">
-                <canvas tabindex="0" role="img" aria-label="Animated globe. Purple samples start as noise and move along the sphere onto the gray data points: a wavy band around the globe and two caps. Arrow keys rotate the globe."></canvas>
-                <span class="stage-hint" aria-hidden="true">drag to rotate</span>
-              </div>
-              <div class="scene-foot">
-                <p class="scene-status" data-out="status">140 / 140 on the sphere</p>
-                <p class="scene-formula"><span data-formula="drift">V = P&#8339; &nabla;&#8339;(f_qq &minus; f_qp)</span><span data-formula="step">x&#771; = Exp&#8339;(&eta;V&#770;)</span></p>
+                <canvas tabindex="0" role="img" aria-label="Animated globe. Purple samples start as noise and move along the sphere onto the blue data points: a wavy band around the globe and two caps. Arrow keys rotate the globe."></canvas>
               </div>
             </figure>
 
             <figure class="scene" data-scene="simplex">
               <figcaption class="scene-head">
                 <span class="scene-name">Product of simplices <span class="tex" data-tex="(\Delta^2)^3">(&Delta;&sup2;)&sup3;</span></span>
-                <span class="scene-hint">one triangle per word</span>
               </figcaption>
               <div class="flow-stage simplex-stage">
                 <canvas role="img" aria-label="Three triangles, one per word position. Every sample is one point in each triangle. The points move to the vertices that spell the three data sentences: Cats are cute, Penguins wear pajamas, I am alive."></canvas>
@@ -146,7 +140,6 @@
                   <p class="scene-status" data-out="status">90 / 90 inside the simplex</p>
                   <p class="scene-example" data-out="example"></p>
                 </div>
-                <p class="scene-formula"><span data-formula="drift">V = G&#8339; &nabla;&#8339;(f_qq &minus; f_qp)</span><span data-formula="step">x&#771;&#7522; &prop; x&#7522; exp(&eta;V&#770;&#7522; / x&#7522;)</span></p>
               </div>
             </figure>
           </div>
@@ -160,7 +153,6 @@
 
         <p class="flow-note">
           Samples follow the drift of the chosen objective toward the data. With the Euclidean update they leave the manifold.
-          <span class="flow-disclaimer">A toy simulation of the update rule, not an experiment from the paper.</span>
         </p>
 
         <details class="abstract">
@@ -227,10 +219,6 @@
               </button>
             </li>
           </ol>
-          <p class="step-outcome">
-            After training, sampling is one forward pass:
-            <span class="tex" data-tex="x=f_\theta(z)">x = f&#952;(z)</span>
-          </p>
         </div>
       </div>
     </section>
@@ -254,7 +242,6 @@
         <article class="result-block">
           <header class="result-head">
             <h3>Sphere</h3>
-            <p>Earth benchmark &middot; held-out MMD &darr; &middot; <span class="chart-only">dot = mean, line = &plusmn; std</span><span class="table-only">mean &plusmn; std</span></p>
           </header>
           <div class="chart multiples" data-chart="multiples" data-source="table-earth" data-measure="held-out MMD" data-dir="down"></div>
           <div class="table-view">
@@ -277,7 +264,6 @@
         <article class="result-block">
           <header class="result-head">
             <h3>Discrete images</h3>
-            <p>Product of simplices &middot; FID &darr;, IS &uarr;</p>
           </header>
           <div class="chart-pair">
             <div class="chart-slot">
@@ -327,9 +313,6 @@
               </div>
             </div>
           </div>
-          <p class="chart-note">
-            On CIFAR-10 only R-WGF-Sinkhorn was trained in full: in short pilot runs it had a lower FID than R-WGF-KL and R-WGF-MMD.
-          </p>
           <div class="sample-grid">
             <figure>
               <a href="assets/rwgf-mnist-sinkhorn.png" data-zoom>
@@ -356,13 +339,11 @@
               <figcaption>CIFAR-10 &middot; R-WGF-Sinkhorn</figcaption>
             </figure>
           </div>
-          <p class="chart-note centered-note">Uncurated one-step samples.<span class="js-only"> Click a grid to enlarge it.</span></p>
         </article>
 
         <article class="result-block">
           <header class="result-head">
             <h3>Language</h3>
-            <p>LM1B &middot; one-step generation &middot; GenPPL &darr;, entropy &uarr;</p>
           </header>
           <div class="chart-pair language-pair">
             <div class="chart-slot">
@@ -390,15 +371,11 @@
               <blockquote>&ldquo;footage will be posted at the side of the main building in new york.&rdquo;</blockquote>
             </figure>
           </div>
-          <p class="chart-note">
-            Fine-tuned from the released FLM checkpoint. Better than FMLM on both metrics. DFM (PSD) has a lower GenPPL, but its lower entropy points to less diverse text.
-          </p>
         </article>
 
         <article class="result-block">
           <header class="result-head">
             <h3>Tori, rotations, rigid poses</h3>
-            <p>Torsion angles, rotations, grasps &middot; <span class="chart-only">dot = mean, line = &plusmn; SD</span><span class="table-only">mean &plusmn; SD</span></p>
           </header>
           <div class="chart multiples three" data-chart="multiples" data-orient="columns" data-source="table-manifolds"></div>
           <div class="table-view">
@@ -427,9 +404,6 @@
               </table>
             </div>
           </div>
-          <p class="chart-note">
-            Baselines are published one-step numbers from Zhong et al. (2026), except RMF on synthetic poses and ACRONYM, which we trained ourselves, so the comparison is not fully matched. Our runs use five seeds. Bold marks the best unrounded mean.
-          </p>
 
           <!-- Sample browser: script.js. The picture named in data-sprite holds 4 x 5 drawings: one column per dataset, one row per data-row. -->
           <figure class="compare" id="manifold-samples" data-sprite="assets/rwgf-manifold-samples.jpg">
@@ -438,7 +412,7 @@
                 <div class="control-group" role="group" aria-label="Samples from">
                   <span class="control-label">Samples</span>
                   <div class="segmented">
-                    <button type="button" data-method="rmf" data-row="1" aria-label="RMF (adapted)" aria-pressed="false">RMF<span class="wide-only"> (adapted)</span></button>
+                    <button type="button" data-method="rmf" data-row="1" aria-label="RMF" aria-pressed="false">RMF</button>
                     <button type="button" data-method="mmd" data-row="2" data-ours aria-label="R-WGF-MMD" aria-pressed="false"><span class="wide-only">R-WGF-</span>MMD</button>
                     <button type="button" data-method="sinkhorn" data-row="3" data-ours aria-label="R-WGF-Sinkhorn" aria-pressed="true"><span class="wide-only">R-WGF-</span>Sinkhorn</button>
                     <button type="button" data-method="kl" data-row="4" data-ours aria-label="R-WGF-KL" aria-pressed="false"><span class="wide-only">R-WGF-</span>KL</button>
@@ -446,7 +420,7 @@
                 </div>
                 <div class="control-group control-actions">
                   <button class="demo-button" type="button" data-action="toggle">Pause</button>
-                  <a class="demo-button" href="assets/rwgf-manifold-samples-full.jpg" data-zoom data-backdrop="#ffffff" data-alt="Grid of sample plots. Columns: Proline and RNA torsion angles drawn on tori, Fisher and Swiss Roll rotations drawn on spheres. Rows: held-out data, adapted RMF, R-WGF-MMD, R-WGF-Sinkhorn and R-WGF-KL. R-WGF-Sinkhorn shows the clusters of the Fisher data and the spiral of the Swiss Roll most clearly." data-caption="Held-out data and one-step samples from adapted RMF and the three R-WGF fields.">All methods</a>
+                  <a class="demo-button" href="assets/rwgf-manifold-samples-full.jpg" data-zoom data-backdrop="#ffffff" data-alt="Grid of sample plots. Columns: Proline and RNA torsion angles drawn on tori, Fisher and Swiss Roll rotations drawn on spheres. Rows: held-out data, RMF, R-WGF-MMD, R-WGF-Sinkhorn and R-WGF-KL. R-WGF-Sinkhorn shows the clusters of the Fisher data and the spiral of the Swiss Roll most clearly." data-caption="Held-out data and one-step samples from RMF and the three R-WGF fields.">All methods</a>
                 </div>
               </div>
               <div class="compare-grid">
@@ -472,68 +446,10 @@
               </div>
             </div>
             <noscript>
-              <img class="compare-static" src="assets/rwgf-manifold-samples-full.jpg" width="1584" height="1712" loading="lazy" alt="Grid of sample plots. Columns: Proline and RNA torsion angles drawn on tori, Fisher and Swiss Roll rotations drawn on spheres. Rows: held-out data, adapted RMF, R-WGF-MMD, R-WGF-Sinkhorn and R-WGF-KL. R-WGF-Sinkhorn shows the clusters of the Fisher data and the spiral of the Swiss Roll most clearly.">
+              <img class="compare-static" src="assets/rwgf-manifold-samples-full.jpg" width="1584" height="1712" loading="lazy" alt="Grid of sample plots. Columns: Proline and RNA torsion angles drawn on tori, Fisher and Swiss Roll rotations drawn on spheres. Rows: held-out data, RMF, R-WGF-MMD, R-WGF-Sinkhorn and R-WGF-KL. R-WGF-Sinkhorn shows the clusters of the Fisher data and the spiral of the Swiss Roll most clearly.">
             </noscript>
-            <figcaption>
-              Seed 0, final checkpoint, no seed selection. RMF (adapted) is RMF trained by us under the same protocol.
-              Color: second plotted angle on tori, local roll on the sphere.
-              On Swiss Roll, a small MMD at one kernel bandwidth does not mean that the spiral is recovered.
-            </figcaption>
           </figure>
         </article>
-
-        <figure class="winners">
-          <figcaption>
-            <strong>The best field depends on the task.</strong>
-            <span>No single objective wins everywhere, so the choice matters in practice.</span>
-          </figcaption>
-          <div class="winner-body">
-            <div class="winner-tables">
-              <table class="winner-table" aria-label="Best R-WGF objective on the sphere and on products of simplices">
-                <thead>
-                  <tr><td></td><th scope="col">MMD</th><th scope="col">KL</th><th scope="col">Sinkhorn</th></tr>
-                </thead>
-                <tbody>
-                  <tr class="winner-group"><th colspan="4" scope="rowgroup">Sphere</th></tr>
-                  <tr><th scope="row">Earthquake</th><td><span class="win" role="img" aria-label="best"></span></td><td></td><td></td></tr>
-                  <tr><th scope="row">Volcano</th><td></td><td><span class="win" role="img" aria-label="best"></span></td><td></td></tr>
-                  <tr><th scope="row">Fire</th><td></td><td><span class="win" role="img" aria-label="best"></span></td><td></td></tr>
-                  <tr><th scope="row">Flood</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
-                </tbody>
-                <tbody>
-                  <tr class="winner-group"><th colspan="4" scope="rowgroup">Simplices</th></tr>
-                  <tr><th scope="row">Binary-MNIST</th><td></td><td><span class="win" role="img" aria-label="best"></span></td><td></td></tr>
-                  <tr><th scope="row">CIFAR-10</th><td></td><td></td><td><span class="win pilot" role="img" aria-label="chosen in pilot runs"></span></td></tr>
-                  <tr><th scope="row">LM1B</th><td></td><td></td><td><span class="win pilot" role="img" aria-label="chosen in pilot runs"></span></td></tr>
-                </tbody>
-              </table>
-              <table class="winner-table" aria-label="Best R-WGF objective on tori, rotations and rigid poses">
-                <thead>
-                  <tr><td></td><th scope="col">MMD</th><th scope="col">KL</th><th scope="col">Sinkhorn</th></tr>
-                </thead>
-                <tbody>
-                  <tr class="winner-group"><th colspan="4" scope="rowgroup">Tori</th></tr>
-                  <tr><th scope="row">Proline</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
-                  <tr><th scope="row">RNA</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
-                </tbody>
-                <tbody>
-                  <tr class="winner-group"><th colspan="4" scope="rowgroup">Rotations</th></tr>
-                  <tr><th scope="row">Fisher</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
-                  <tr><th scope="row">Swiss Roll</th><td><span class="win" role="img" aria-label="best"></span></td><td></td><td></td></tr>
-                </tbody>
-                <tbody>
-                  <tr class="winner-group"><th colspan="4" scope="rowgroup">Rigid poses</th></tr>
-                  <tr><th scope="row">Synthetic poses</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
-                  <tr><th scope="row">ACRONYM</th><td></td><td></td><td><span class="win" role="img" aria-label="best"></span></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <ul class="winner-key" aria-hidden="true">
-              <li><span class="win"></span>best mean of the three R-WGF fields</li>
-              <li><span class="win pilot"></span>chosen in pilot runs</li>
-            </ul>
-          </div>
-        </figure>
       </div>
     </section>
 

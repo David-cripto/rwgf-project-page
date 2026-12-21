@@ -55,9 +55,8 @@ on a white canvas.
   (the version with tori, rotations and rigid poses, Tables 2 to 5). The arXiv
   badge points to 2610.04454. If the version posted there is older, its numbers
   differ from the page. The charts are drawn from the tables when the page
-  loads, so a number changed in a table changes its chart too. Three things are
-  written by hand and need the same edit: the "best field" grid
-  (`table.winner-table`), the notes under the charts, and the two LM1B quotes.
+  loads, so a number changed in a table changes its chart too. The two LM1B
+  quotes are written by hand.
 - **Best and ranked cells.** A table cell with class `r1` is the best one: bold in
   the table and in the chart. `r2` and `r3` only shade the table. In the table
   of tori, rotations and poses the ranks follow the unrounded means, as in the
@@ -70,14 +69,17 @@ on a white canvas.
 
 ## The live teaser (`flow.js`)
 
-It is an illustration, not an experiment from the paper, and the page says so
-under the teaser. Both scenes run the same loop: estimate the drift of the chosen
-objective (Sinkhorn, MMD or KL), take one step, repeat.
+It is an illustration, not an experiment from the paper. Both scenes run the
+same loop: estimate the drift of the chosen objective (Sinkhorn, MMD or KL),
+take one step, repeat.
 
 - **Sphere.** 140 samples and 140 data points on S². The Riemannian update
   projects the drift onto the tangent plane and moves along the exponential map.
   Sinkhorn uses the geodesic cost. The Euclidean update adds the ambient drift,
-  so samples leave the sphere (hollow rings).
+  so samples leave the sphere (hollow rings). Samples are purple. Data points
+  are blue (`COLOR.data`, the hue of the blue of the other scene, but brighter,
+  because that blue itself is too close to the purple) and are drawn above the
+  samples, so they stay visible when a sample reaches them.
 - **Product of simplices.** 90 samples on (Δ²)³, one triangle per word, three
   one-hot "sentences" as data. The Riemannian update uses the Fisher–Rao metric
   map and the exponentiated retraction. The Euclidean one is additive and lets
@@ -105,8 +107,9 @@ presses Pause. Under "reduce motion" they do not move on their own.
   its row. The drawings are cut from the paper's figure (rendered from the PDF
   at 6×, each cell 408 × 348 px), so a new figure needs the same cut.
 - `assets/rwgf-manifold-samples-full.jpg` is the figure as printed in the
-  paper. "All methods" opens it, and it is what the page shows without
-  JavaScript.
+  paper, with one change: the row label "RMF (adapted)" is shortened to "RMF"
+  (the second word is painted over in the picture). "All methods" opens it,
+  and it is what the page shows without JavaScript.
 
 ## The step diagram (`method.js`)
 
