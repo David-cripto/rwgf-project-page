@@ -84,7 +84,7 @@
     const CALM_MOVE = 1.5e-4; // settled: the mean step is below this ...
     const MOVER = 1e-3; // ... and no sample still takes steps longer than this ...
     const CALM_STEPS = 30; // ... for this many steps in a row
-    const CAP_GEODESIC = 0.012; // cap on the length of one step; the paper caps tangent velocities too
+    const CAP_GEODESIC = 0.012; // cap on the length of one step (the paper caps tangent velocities too)
     const CAP_EUCLID = 0.012;
     const OFF_TOL = 0.005; // | |x| - 1 | above this counts as "off the sphere"
     const STEM_TOL = 0.02;
@@ -229,7 +229,7 @@
       }
     }
 
-    // Riemannian: geodesic cost d^2 / 2 with d = arccos(x.y); its gradient is minus the log map,
+    // Riemannian: geodesic cost d^2 / 2 with d = arccos(x.y). Its gradient is minus the log map,
     // log_x(y) = (d / sin d) P_x (y - x). Euclidean: cost |x - y|^2 / 2, gradient -(y - x).
     function transportCosts(D, C, L, riemannian) {
       for (let i = 0; i < D.length; i++) {

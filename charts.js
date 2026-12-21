@@ -36,7 +36,7 @@
     return el;
   }
 
-  // "0.032 ± 0.0068" -> { label: "0.032", value: 0.032, sd: "0.0068" }; "–" -> value null
+  // "0.032 ± 0.0068" -> { label: "0.032", value: 0.032, sd: "0.0068" }, and "–" -> value null
   function readCell(cell) {
     const pm = cell.querySelector(".pm");
     const sd = pm ? pm.textContent.replace(/[^0-9.]/g, "") : "";
@@ -255,7 +255,7 @@
     host.setAttribute("role", "list");
     host.setAttribute(
       "aria-label",
-      title + ": " + measures.map((measure) => measure.name + ", " + better(measure.dir)).join("; ")
+      title + ": " + measures.map((measure) => measure.name + ", " + better(measure.dir)).join(". ")
     );
     host.style.setProperty("--measures", String(measures.length));
     host.classList.toggle("has-two", measures.length > 1);

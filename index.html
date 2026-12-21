@@ -77,7 +77,7 @@
         </nav>
         <p class="tagline">
           R-WGF trains <strong>one-step generators</strong> on spheres, simplices, tori, rotations and rigid poses.
-          Samples flow along the manifold during training; sampling is <strong>a single forward pass</strong>.
+          Samples flow along the manifold during training, and sampling is <strong>a single forward pass</strong>.
         </p>
       </div>
     </section>
@@ -183,7 +183,7 @@
         <h2 class="centered">One Training Step</h2>
         <div class="stepper" id="step-diagram">
           <div class="step-stage">
-            <canvas role="img" aria-label="Diagram of one training step on a curved manifold, repeated four times. The generator maps noise to samples on the curve. A drift arrow in the tangent space points from a sample toward the data. The straight step along the arrow ends above the curve, off the manifold; the retraction brings it back onto the curve at the target. The samples then move to their targets, and after four steps they cover the data."></canvas>
+            <canvas role="img" aria-label="Diagram of one training step on a curved manifold, repeated four times. The generator maps noise to samples on the curve. A drift arrow in the tangent space points from a sample toward the data. The straight step along the arrow ends above the curve, off the manifold. The retraction brings it back onto the curve at the target. The samples then move to their targets, and after four steps they cover the data."></canvas>
             <div class="step-labels" aria-hidden="true">
               <span data-label="noise" class="tex" data-tex="z\sim p_0">z ~ p&#8320;</span>
               <span data-label="map" class="tex" data-tex="f_\theta">f&#952;</span>
@@ -201,7 +201,7 @@
             <li>
               <button type="button" data-stage="0">
                 <span class="chip-title"><span class="chip-index">1</span>Sample</span>
-                <span class="chip-math tex" data-tex="x=f_\theta(z),\;\; z\sim p_0">x = f&#952;(z), z ~ p&#8320;</span>
+                <span class="chip-math tex" data-tex="x=f_\theta(z),\enspace z\sim p_0">x = f&#952;(z), z ~ p&#8320;</span>
                 <span class="chip-text">The generator maps noise onto the manifold.</span>
               </button>
             </li>
@@ -391,7 +391,7 @@
             </figure>
           </div>
           <p class="chart-note">
-            Fine-tuned from the released FLM checkpoint. Better than FMLM on both metrics; DFM (PSD) has a lower GenPPL, but its lower entropy points to less diverse text.
+            Fine-tuned from the released FLM checkpoint. Better than FMLM on both metrics. DFM (PSD) has a lower GenPPL, but its lower entropy points to less diverse text.
           </p>
         </article>
 
@@ -428,7 +428,7 @@
             </div>
           </div>
           <p class="chart-note">
-            Baselines are published one-step numbers from Zhong et al. (2026), except RMF on synthetic poses and ACRONYM, which we trained ourselves, so the comparison is not fully matched. Our runs use five seeds; bold marks the best unrounded mean.
+            Baselines are published one-step numbers from Zhong et al. (2026), except RMF on synthetic poses and ACRONYM, which we trained ourselves, so the comparison is not fully matched. Our runs use five seeds. Bold marks the best unrounded mean.
           </p>
 
           <!-- Sample browser: script.js. The picture named in data-sprite holds 4 x 5 drawings: one column per dataset, one row per data-row. -->

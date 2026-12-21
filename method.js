@@ -4,7 +4,7 @@
  *
  *   1. Sample   x = f_theta(z)
  *   2. Drift    V(x) in the tangent space of the manifold at x
- *   3. Retract  x~ = sg[R_x(eta V(x))]; the straight step x + eta V leaves the manifold
+ *   3. Retract  x~ = sg[R_x(eta V(x))] (the straight step x + eta V leaves the manifold)
  *   4. Regress  the generator is trained towards x~
  *
  * The manifold is drawn as a curve. This is a schematic, not a simulation.

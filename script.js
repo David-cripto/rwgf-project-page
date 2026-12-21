@@ -55,8 +55,8 @@
   /* ------------------------------------------------------------------
    * Math
    * Every formula is an element with a data-tex attribute and a plain-text
-   * fallback as its content. KaTeX replaces the fallback when it is loaded;
-   * if it is not, the fallback stays readable.
+   * fallback as its content. KaTeX replaces the fallback when it is loaded.
+   * If it is not, the fallback stays readable.
    * ---------------------------------------------------------------- */
   function renderMath(root) {
     if (!window.katex) {
@@ -118,7 +118,7 @@
   /* ------------------------------------------------------------------
    * Sample browser: held-out data next to the one-step samples of one
    * method. All drawings sit in one picture (data-sprite), one column
-   * per dataset and one row per method; row 0 is the data. The methods
+   * per dataset and one row per method. Row 0 is the data. The methods
    * take turns until the reader picks one or presses Pause.
    * ---------------------------------------------------------------- */
   const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
