@@ -1671,15 +1671,12 @@
     seed: 7,
   };
 
-  const toggleButton = root.querySelector('[data-action="toggle"]');
-  const restartButton = root.querySelector('[data-action="restart"]');
   const objectiveButtons = Array.from(root.querySelectorAll("[data-objective]"));
   const geometryButtons = Array.from(root.querySelectorAll("[data-geometry]"));
 
   function syncButtons() {
     objectiveButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.objective === state.objective)));
     geometryButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.geometry === state.geometry)));
-    setText(toggleButton, state.running ? "Pause" : "Play");
   }
 
   /* ---------- loop ---------- */
@@ -1778,24 +1775,27 @@
     state.running = true;
     state.started = true;
     last = 0;
-    syncButtons();
     schedule();
   }
 
+  // The teaser has no pause button. This is for the console handle at the end of the file.
   function pause() {
     state.running = false;
-    syncButtons();
   }
 
-  function restart(newSeed) {
+  // The reader picked an objective or an update: start the flow again from noise.
+  function restart() {
     window.clearTimeout(fadeTimer);
     root.classList.remove("is-fading");
-    if (newSeed) {
-      state.seed += 1;
-    }
     resetAll();
+    syncButtons();
     drawAll();
-    play();
+    if (reducedMotion) {
+      // nothing on the page stops the loop, so show where this choice ends instead
+      fastForward();
+    } else {
+      play();
+    }
   }
 
   // Without motion: compute the whole flow in slices and show where it ends.
@@ -1819,7 +1819,7 @@
     button.addEventListener("click", () => {
       state.touched = true;
       state.objective = button.dataset.objective;
-      restart(false);
+      restart();
     });
   });
 
@@ -1827,26 +1827,12 @@
     button.addEventListener("click", () => {
       state.touched = true;
       state.geometry = button.dataset.geometry;
-      restart(false);
+      restart();
     });
   });
 
-  if (toggleButton) {
-    toggleButton.addEventListener("click", () => {
-      if (state.running) {
-        pause();
-      } else {
-        play();
-      }
-    });
-  }
-
-  if (restartButton) {
-    restartButton.addEventListener("click", () => restart(true));
-  }
-
   scenes.forEach((scene) => {
-    // redraw after a drag while the animation is paused
+    // redraw after a drag while the loop is not running (reduced motion)
     scene.onChange = () => {
       if (!raf || !state.running || !state.inView) {
         scene.draw();

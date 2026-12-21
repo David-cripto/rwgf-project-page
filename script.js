@@ -84,9 +84,7 @@
 
   /* ------------------------------------------------------------------
    * Pictures: click to enlarge. Without <dialog> support the link
-   * simply opens the image. A link without a thumbnail of its own gives
-   * the description and the caption in data-alt and data-caption, and
-   * the colour behind a picture that is not square in data-backdrop.
+   * simply opens the image.
    * ---------------------------------------------------------------- */
   const lightbox = document.getElementById("lightbox");
 
@@ -100,9 +98,8 @@
         const label = link.parentNode.querySelector("figcaption");
         event.preventDefault();
         image.src = link.getAttribute("href");
-        image.alt = link.dataset.alt || (thumb ? thumb.alt : "");
-        image.style.backgroundColor = link.dataset.backdrop || "";
-        caption.textContent = link.dataset.caption || (label ? label.textContent : "");
+        image.alt = thumb ? thumb.alt : "";
+        caption.textContent = label ? label.textContent : "";
         lightbox.showModal();
       });
     });
@@ -119,7 +116,7 @@
    * Sample browser: held-out data next to the one-step samples of one
    * method. All drawings sit in one picture (data-sprite), one column
    * per dataset and one row per method. Row 0 is the data. The methods
-   * take turns until the reader picks one or presses Pause.
+   * take turns until the reader picks one.
    * ---------------------------------------------------------------- */
   const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const DWELL = 3200;
@@ -127,7 +124,6 @@
   document.querySelectorAll(".compare[data-sprite]").forEach((root) => {
     const buttons = Array.from(root.querySelectorAll("button[data-method]"));
     const tiles = Array.from(root.querySelectorAll(".tile.is-model"));
-    const toggle = root.querySelector('[data-action="toggle"]');
     const nameOut = root.querySelector('[data-out="method"]');
     const oursOut = root.querySelector('[data-out="ours"]');
 
@@ -194,10 +190,6 @@
 
     function setPlaying(playing) {
       state.playing = playing;
-      if (toggle) {
-        toggle.textContent = playing ? "Pause" : "Play";
-        toggle.setAttribute("aria-label", playing ? "Pause the slideshow of methods" : "Play the slideshow of methods");
-      }
       schedule();
     }
 
@@ -207,10 +199,6 @@
         setPlaying(false);
       });
     });
-
-    if (toggle) {
-      toggle.addEventListener("click", () => setPlaying(!state.playing));
-    }
 
     document.addEventListener("visibilitychange", schedule);
 

@@ -26,7 +26,6 @@
   }
 
   const chips = Array.from(root.querySelectorAll("[data-stage]"));
-  const toggleButton = root.querySelector('[data-action="toggle"]');
   const labels = {};
   root.querySelectorAll("[data-label]").forEach((el) => {
     labels[el.dataset.label] = el;
@@ -506,24 +505,16 @@
     }
   }
 
-  function syncButton() {
-    if (toggleButton) {
-      toggleButton.textContent = state.running ? "Pause" : "Play";
-      toggleButton.setAttribute("aria-label", state.running ? "Pause the animation" : "Play the animation");
-    }
-  }
-
   function play() {
     state.running = true;
     state.started = true;
     last = 0;
-    syncButton();
     schedule();
   }
 
+  // The diagram has no pause button. This is for the console handle at the end of the file.
   function pause() {
     state.running = false;
-    syncButton();
   }
 
   chips.forEach((chip, index) => {
@@ -532,29 +523,18 @@
       if (state.running) {
         state.t = cycle * CYCLE + START[index];
       } else {
-        // paused: show the stage completed
+        // not playing (reduced motion, or the diagram has not started yet): show the stage completed
         state.t = cycle * CYCLE + START[index] + DURATION[index] - 1;
       }
       draw(state.t);
     });
   });
 
-  if (toggleButton) {
-    toggleButton.addEventListener("click", () => {
-      if (state.running) {
-        pause();
-      } else {
-        play();
-      }
-    });
-  }
-
   /* ---------- start-up ---------- */
   // At rest the diagram shows the first step with every part in place.
   state.t = START[2] + DURATION[2] - 1;
   layout();
   draw(state.t);
-  syncButton();
   root.classList.add("is-ready");
 
   if ("ResizeObserver" in window) {
