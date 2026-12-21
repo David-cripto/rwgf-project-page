@@ -77,9 +77,8 @@ take one step, repeat.
   projects the drift onto the tangent plane and moves along the exponential map.
   Sinkhorn uses the geodesic cost. The Euclidean update adds the ambient drift,
   so samples leave the sphere (hollow rings). Samples are purple. Data points
-  are blue (`COLOR.data`, the hue of the blue of the other scene, but brighter,
-  because that blue itself is too close to the purple) and are drawn above the
-  samples, so they stay visible when a sample reaches them.
+  are orange (`COLOR.data`) and are drawn above the samples, so they stay
+  visible when a sample reaches them.
 - **Product of simplices.** 90 samples on (Δ²)³, one triangle per word, three
   one-hot "sentences" as data. The Riemannian update uses the Fisher–Rao metric
   map and the exponentiated retraction. The Euclidean one is additive and lets
@@ -124,3 +123,8 @@ The three sentence colors (`#257de0`, `#e8590c`, `#0a9d7c`) differ from the red,
 green and gold of the paper's figure on purpose: that trio is hard to tell apart
 with red-green color blindness, and its gold and green are close for everyone.
 In the charts R-WGF is purple and every baseline is gray. The best value is bold.
+
+Wherever generated samples and data are drawn as points, the samples are purple
+(`#8a62a6`) and the data are orange (`#e8590c`, the orange of the sentences):
+on the sphere (`COLOR.data` in `flow.js`, and the legend swatch in `index.html`)
+and in the step diagram (`DATA` in `method.js`). Change all three together.

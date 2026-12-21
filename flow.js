@@ -93,7 +93,7 @@
 
     const COLOR = {
       particle: "#8a62a6",
-      data: "#0a84ff", // the hue of the blue of the other scene, brighter: that blue itself is too close to the purple
+      data: "#e8590c", // the orange of the other scene and of the data in the step diagram (method.js)
       trail: "#8a62a6",
       gratFront: "rgba(84, 76, 112, 0.2)",
       gratBack: "rgba(84, 76, 112, 0.22)",

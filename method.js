@@ -79,7 +79,7 @@
   const INK = "#3f454e";
   const ACCENT = "#8a62a6";
   const OFF = "#1f2329";
-  const DATA = "#5d6470";
+  const DATA = "#e8590c"; // the same orange as the data on the sphere (COLOR.data in flow.js)
 
   const view = { W: 0, H: 0, dpr: 1, cx: 0, cyc: 0, R: 0, narrow: false };
 
