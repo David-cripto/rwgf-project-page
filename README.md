@@ -16,7 +16,7 @@ only long text is the abstract, folded under a button.
 | `flow.js` | The live teaser: samples flowing on the sphere and on the product of simplices |
 | `method.js` | The animated diagram in "Training Procedure" |
 | `script.js` | Copy button, formula rendering, enlarging a picture on click, the sample browser |
-| `assets/` | Sample grids and the static teaser from the arXiv source, the torus and rotation samples from the revised paper, the link-preview picture, favicons |
+| `assets/` | Sample grids and the static teaser from the arXiv source, the torus and rotation samples from the revised paper, the video and its poster, the link-preview picture, favicons |
 
 Fonts, KaTeX and the shields.io badges load from CDNs. Formulas have a plain-text
 fallback in the markup, so the page stays readable if KaTeX does not load.
@@ -89,6 +89,19 @@ instead of settling.
 To drop the teaser, delete the `<div class="flow" id="flow">` block and the
 `flow.js` script tag, and remove the `<noscript>` tags around the static teaser
 image so that it shows instead.
+
+## The video
+
+`assets/rwgf-video.mp4` is the one-minute explainer in the "Video" section, with
+`assets/rwgf-video-poster.jpg` (its first frame) shown before it plays. It does
+not start by itself, because it has sound.
+
+The file is a web encode of the 93.5 MB master (`R-WGF-Laptop-EN-ICLR2027.mp4`,
+which is not in this repository): same 1920×1080 picture at 60 frames a second,
+H.264 at constant quality 0.70 with the macOS hardware encoder, AAC audio at
+160 kbit/s, index at the front of the file so that it plays while it downloads.
+That gives about 48 MiB. To replace the video, keep the new file under 50 MiB:
+GitHub warns above that size and refuses files over 100 MiB.
 
 ## The sample browser (`script.js`)
 

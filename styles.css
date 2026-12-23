@@ -533,6 +533,25 @@ figure {
   text-align: left;
 }
 
+/* ---------- Video ---------- */
+
+/* The frame has the shape of the video from the start, so nothing below it
+   moves when the poster arrives. Its colour is the background of the first frame. */
+.video-frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0d0e12;
+  box-shadow: 0 16px 36px rgba(27, 20, 36, 0.08);
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
 /* ---------- Training procedure (animated diagram) ---------- */
 
 .stepper {
