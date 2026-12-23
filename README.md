@@ -29,13 +29,27 @@ the full figure of torus and rotation samples.
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/>.
+Then open <http://localhost:8000/>. This simple server cannot jump to a later
+point of the video. The published page can.
 
 ## Published with GitHub Pages
 
 The page is served at <https://david-cripto.github.io/rwgf-project-page/> from the `main`
 branch, folder `/ (root)`. A push to `main` updates it in a minute or two. The empty
 `.nojekyll` file tells GitHub Pages to serve the files as they are.
+
+**Versions of the page's own files.** `index.html` loads `styles.css`, `script.js`,
+`flow.js` and `method.js` with a version after the name, for example
+`styles.css?v=1a2b3c4d`. GitHub Pages lets a browser reuse a file for ten minutes
+without asking for it again, so without the version a returning visitor can get the
+new page together with the old stylesheet. That is how the video once showed up at
+its full 1920 pixels. When you change one of these four files, change its version in
+`index.html` in the same commit. Any new value works. The ones in use are the first
+eight characters of the file's checksum:
+
+```bash
+shasum -a 256 styles.css | cut -c1-8
+```
 
 The address is written four times in the head of `index.html` (`canonical`, `og:url`,
 `og:image`, `twitter:image`), because link previews in messengers and social networks
@@ -45,8 +59,9 @@ on a white canvas.
 
 ## Things you may want to edit
 
-- **Links.** `index.html` has a commented template for GitHub and blog badges right
-  after the arXiv and OpenReview badges.
+- **Links.** The badges under the authors lead to arXiv, OpenReview, alphaXiv, the
+  code on GitHub and the checkpoints on Hugging Face. `index.html` has a commented
+  template for a blog badge right after them.
 - **Venue line.** `<p class="venue">ICLR 2027</p>` at the top of `index.html`
   (add "Oral" or "Spotlight" here if it applies).
 - **Author links.** Check the links of all co-authors in the `authors` block.
@@ -94,7 +109,8 @@ image so that it shows instead.
 
 `assets/rwgf-video.mp4` is the one-minute explainer in the "Video" section, with
 `assets/rwgf-video-poster.jpg` (its first frame) shown before it plays. It does
-not start by itself, because it has sound.
+not start by itself, because it has sound. The `style` attribute on the `<video>`
+element keeps it inside the page even if the stylesheet does not load.
 
 The file is a web encode of the 93.5 MB master (`R-WGF-Laptop-EN-ICLR2027.mp4`,
 which is not in this repository): same 1920×1080 picture at 60 frames a second,

@@ -168,18 +168,25 @@ sup {
   font-size: 0.98rem;
 }
 
+/* The badges are set like words in a centred line, not as a flex row, so that
+   `text-wrap: balance` applies to them: when they do not fit on one line, the
+   lines come out even (three and two) and no badge is left alone. Each badge
+   carries half of the 10px gap as a margin, and the row takes those 5px back
+   on every side, so the spacing around it is 0 above and 14px below. */
 .paper-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 0 auto 14px;
+  margin: -5px -5px 9px;
+  font-size: 0; /* no stray spaces between the badges */
+  text-align: center;
+  text-wrap: balance;
 }
 
 .shield-link {
   display: inline-flex;
   min-height: 42px;
   align-items: center;
+  margin: 5px;
+  font-size: 1rem; /* the size of the alt text if a badge does not load */
+  vertical-align: top;
 }
 
 .shield-link img {
@@ -1280,9 +1287,15 @@ code {
 
 @media (max-width: 470px) {
   .paper-links {
+    display: flex;
     align-items: center;
     flex-direction: column;
     gap: 2px;
+    margin: 0 auto 14px;
+  }
+
+  .shield-link {
+    margin: 0;
   }
 
   .bib-header {
