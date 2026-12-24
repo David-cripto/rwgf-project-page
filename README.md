@@ -107,17 +107,15 @@ image so that it shows instead.
 
 ## The video
 
-`assets/rwgf-video.mp4` is the one-minute explainer in the "Video" section, with
-`assets/rwgf-video-poster.jpg` (its first frame) shown before it plays. It does
-not start by itself, because it has sound. The `style` attribute on the `<video>`
-element keeps it inside the page even if the stylesheet does not load.
+`assets/rwgf-video.mp4` is the 94-second overview of R-WGF. The player shows
+`assets/rwgf-video-poster.jpg`, the title card at 91.3 seconds, until you press
+play. Inline sizing keeps the player within the page while the stylesheet loads.
 
-The file is a web encode of the 93.5 MB master (`R-WGF-Laptop-EN-ICLR2027.mp4`,
-which is not in this repository): same 1920×1080 picture at 60 frames a second,
-H.264 at constant quality 0.70 with the macOS hardware encoder, AAC audio at
-160 kbit/s, index at the front of the file so that it plays while it downloads.
-That gives about 48 MiB. To replace the video, keep the new file under 50 MiB:
-GitHub warns above that size and refuses files over 100 MiB.
+The 48 MiB web copy uses H.264 at 1920×1080 and 60 fps with the original AAC
+soundtrack. The MP4 index is at the start of the file for quick playback.
+When replacing either asset, update its version in `index.html` using the
+first eight characters of its SHA-256 checksum. The video has two references,
+one for the player and one for the fallback link.
 
 ## The sample browser (`script.js`)
 
